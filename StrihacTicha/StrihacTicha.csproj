@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Spustí sa aj na počítači, kde je nainštalovaný len novší .NET (napr. .NET 10) -->
+    <RollForward>LatestMajor</RollForward>
+    <RootNamespace>StrihacTicha</RootNamespace>
+    <AssemblyName>StrihacTicha</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ak je ffmpeg.exe v priečinku projektu, pri builde sa skopíruje vedľa aplikácie -->
+    <None Update="ffmpeg.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
